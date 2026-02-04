@@ -1,4 +1,4 @@
-# Software Developement Guide with AI
+# Software Development Guide with AI
 
 > **Language / Idioma:** [Português Brasileiro](README.pt-BR.md) | English
 
