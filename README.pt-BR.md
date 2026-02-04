@@ -1,5 +1,7 @@
 # Guia para desenvolvimento de software com AI
 
+> **Language / Idioma:** [English](README.md) | Português Brasileiro
+
 > Guia completo sobre Inteligência Artificial para Desenvolvedores - do básico aos agentes autônomos
 
 ---

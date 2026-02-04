@@ -1,5 +1,7 @@
 # Software Developement Guide with AI
 
+> **Language / Idioma:** [Português Brasileiro](README.pt-BR.md) | English
+
 > Complete guide on Artificial Intelligence for Developers - from basics to autonomous agents
 
 ---
