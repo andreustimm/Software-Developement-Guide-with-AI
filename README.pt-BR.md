@@ -1,4 +1,4 @@
-# AI for Developers Guide
+# Guia para desenvolvimento de software com AI
 
 > Guia completo sobre Inteligência Artificial para Desenvolvedores - do básico aos agentes autônomos
 
@@ -27,8 +27,10 @@
 19. [Workflow Profissional Completo](#19-workflow-profissional-completo)
 20. [Configuração Ideal do Projeto](#20-configuração-ideal-do-projeto)
 21. [Marketplaces e Recursos](#21-marketplaces-e-recursos)
-22. [Glossário](#22-glossário)
-23. [Fontes Consultadas](#23-fontes-consultadas)
+22. [Fluxos de Trabalho Agênticos e Loops](#22-fluxos-de-trabalho-agênticos-e-loops)
+23. [Framework de Desenvolvimento de Features](#23-framework-de-desenvolvimento-de-features)
+24. [Glossário](#24-glossário)
+25. [Fontes Consultadas](#25-fontes-consultadas)
 
 ---
 
@@ -2060,7 +2062,284 @@ API_PORT=3000
 
 ---
 
-## 22. Glossário
+## 22. Fluxos de Trabalho Agênticos e Loops
+
+Este capítulo aborda os padrões fundamentais para construir agentes de IA que operam em loops contínuos, tomando decisões e executando ações de forma autônoma.
+
+### O Que São Loops Agênticos?
+
+Loops agênticos são o mecanismo central que permite aos agentes de IA trabalhar de forma autônoma. Eles seguem um ciclo contínuo de percepção, raciocínio, ação e observação.
+
+```mermaid
+flowchart LR
+    subgraph "LOOP AGÊNTICO"
+        P[PERCEBER<br>Entrada] --> R[RACIOCINAR<br>Pensar]
+        R --> A[AGIR<br>Saída]
+        A --> O[OBSERVAR<br>Feedback]
+        O --> P
+    end
+
+    style P fill:#e3f2fd
+    style R fill:#fff3e0
+    style A fill:#e8f5e9
+    style O fill:#fce4ec
+```
+
+> O loop continua até: objetivo alcançado OU máximo de iterações
+
+### Padrões de Fluxos de Trabalho Agênticos
+
+#### Padrão 1: Loop ReAct
+
+O loop ReAct (Raciocinar + Agir) combina pensamento, tomada de decisão e execução com feedback contínuo.
+
+**Casos de uso**: Tarefas de busca + raciocínio, agentes que usam ferramentas, resolução interativa de problemas.
+
+#### Padrão 2: Loop Planejar-Executar
+
+Cria um plano inicial, executa os passos sequencialmente e replaneja quando necessário.
+
+**Casos de uso**: Tarefas multi-etapas, planejamento de projetos, workflows complexos.
+
+#### Padrão 3: Loop Auto-Refinamento
+
+Gera uma resposta, critica-a e melhora iterativamente até estar satisfatória.
+
+**Casos de uso**: Geração de conteúdo, code review, outputs críticos em qualidade.
+
+#### Padrão 4: Orquestração Multi-Agente
+
+Coordena múltiplos agentes especializados para trabalhar juntos em tarefas complexas.
+
+```mermaid
+flowchart TB
+    subgraph Orchestration["ORQUESTRAÇÃO MULTI-AGENTE"]
+        O[ORQUESTRADOR<br>Coordenador]
+        O --> A1[Agente 1<br>Pesquisa]
+        O --> A2[Agente 2<br>Código]
+        O --> A3[Agente 3<br>Revisão]
+        A1 --> C[COMBINAR<br>RESULTADOS]
+        A2 --> C
+        A3 --> C
+        C --> O
+    end
+
+    style O fill:#7e57c2,color:#fff
+    style A1 fill:#42a5f5,color:#fff
+    style A2 fill:#66bb6a,color:#fff
+    style A3 fill:#ffa726,color:#fff
+    style C fill:#78909c,color:#fff
+```
+
+**Casos de uso**: Grandes codebases, problemas multi-domínio, processamento paralelo.
+
+### Workflow de Desenvolvimento Recomendado
+
+```mermaid
+flowchart TB
+    subgraph Workflow["WORKFLOW DE DESENVOLVIMENTO COM IA"]
+        D[1. DEFINIÇÃO<br>Definir objetivo e critérios de sucesso]
+        DC[2. DECOMPOSIÇÃO<br>Quebrar em sub-tarefas]
+        PS[3. SELEÇÃO DE PADRÃO]
+        IM[4. IMPLEMENTAÇÃO]
+        VA[5. VALIDAÇÃO]
+
+        D --> DC --> PS --> IM --> VA
+    end
+
+    subgraph Patterns["Opções de Padrão"]
+        P1[Simples → ReAct]
+        P2[Complexo → Planejar-Executar]
+        P3[Qualidade → Auto-Refinamento]
+        P4[Multi-domínio → Multi-Agente]
+    end
+
+    PS --- Patterns
+
+    style D fill:#e3f2fd
+    style DC fill:#e8f5e9
+    style PS fill:#fff3e0
+    style IM fill:#f3e5f5
+    style VA fill:#fce4ec
+```
+
+### Tabela de Decisão: Qual Padrão Usar?
+
+| Cenário | Padrão Recomendado | Justificativa |
+|---------|-------------------|---------------|
+| Busca + Raciocínio | Loop ReAct | Combina uso de ferramentas com raciocínio |
+| Tarefas multi-etapas | Planejar-Executar | Abordagem estruturada com replanejamento |
+| Geração de conteúdo | Auto-Refinamento | Melhoria iterativa de qualidade |
+| Pipeline de dados | Prompt Chaining | Processamento sequencial |
+| Múltiplas perspectivas | Multi-Agente | Expertise especializada por agente |
+| Decisões complexas | Tree of Thoughts | Explora múltiplos caminhos de solução |
+
+### Dicas Práticas para Loops Agênticos
+
+1. **Sempre defina `max_iterations`** - Evita loops infinitos e custos explosivos
+2. **Logging é essencial** - Registre cada iteração para debugging
+3. **Critérios de parada claros** - O agente precisa saber quando terminar
+4. **Fallbacks** - Tenha um plano B se o loop não convergir
+5. **Consciência de custos** - Cada iteração = mais tokens = mais custo
+
+---
+
+## 23. Framework de Desenvolvimento de Features
+
+Este capítulo apresenta um framework sistemático de 5 passos para desenvolvimento de features assistido por IA, garantindo qualidade e consistência no seu processo de desenvolvimento.
+
+### Visão Geral
+
+O Framework de Desenvolvimento de Features fornece uma abordagem estruturada para construir features com assistência de IA. Ele combina múltiplas técnicas de prompt engineering com melhores práticas de desenvolvimento de software.
+
+```mermaid
+flowchart TB
+    FR[SOLICITAÇÃO DE FEATURE] --> U
+
+    subgraph Framework["FRAMEWORK DE DESENVOLVIMENTO DE FEATURES"]
+        U["1. ENTENDIMENTO<br>• O que o usuário quer?<br>• Quais são os requisitos?<br>• Quais são as restrições?"]
+        D["2. DECOMPOSIÇÃO<br>• Quebrar em sub-tarefas<br>• Identificar dependências<br>• Priorizar por valor"]
+        E["3. EXPLORAÇÃO<br>• Considerar alternativas<br>• Avaliar trade-offs<br>• Documentar decisões"]
+        I["4. IMPLEMENTAÇÃO<br>• Construir com contexto<br>• Iterar com refinamento<br>• Validar com testes"]
+        R["5. REVISÃO<br>• Code review<br>• Atualizar documentação<br>• Criar ADR se necessário"]
+
+        U --> D --> E --> I --> R
+    end
+
+    style FR fill:#ff7043,color:#fff
+    style U fill:#42a5f5,color:#fff
+    style D fill:#66bb6a,color:#fff
+    style E fill:#ffca28,color:#000
+    style I fill:#ab47bc,color:#fff
+    style R fill:#26a69a,color:#fff
+```
+
+### Passo 1: Entendimento
+
+**Objetivo**: Clarificar requisitos antes de qualquer código ser escrito.
+
+Use raciocínio Chain of Thought para entender profundamente:
+- O que o usuário realmente quer?
+- Quais são os requisitos explícitos e implícitos?
+- Quais restrições existem (tempo, recursos, tecnologia)?
+- Quais são os critérios de sucesso?
+
+**Abordagem de prompt**:
+```
+Antes de implementar esta feature, deixe-me pensar nos requisitos passo a passo:
+1. Qual é a funcionalidade central sendo solicitada?
+2. Quais são os casos extremos?
+3. Quais são os critérios de aceitação?
+```
+
+### Passo 2: Decomposição
+
+**Objetivo**: Quebrar a feature em sub-tarefas gerenciáveis.
+
+Aplique decomposição Least-to-Most:
+- Quebre features grandes em tarefas menores
+- Identifique dependências entre tarefas
+- Priorize por valor de negócio e dependências técnicas
+- Crie uma ordem de execução clara
+
+**Exemplo de decomposição**:
+```
+Feature: Autenticação de Usuário
+├── Sub-tarefa 1: Criar modelo de usuário e schema do banco
+├── Sub-tarefa 2: Implementar endpoint de registro
+├── Sub-tarefa 3: Implementar endpoint de login
+├── Sub-tarefa 4: Adicionar geração de token JWT
+├── Sub-tarefa 5: Criar middleware de autenticação
+└── Sub-tarefa 6: Escrever testes para todos os endpoints
+```
+
+### Passo 3: Exploração
+
+**Objetivo**: Considerar alternativas e avaliar trade-offs.
+
+Use abordagem Tree of Thoughts:
+- Gere múltiplas abordagens de solução
+- Avalie prós e contras de cada uma
+- Considere escalabilidade, manutenibilidade, performance
+- Documente decisões em ADRs quando significativas
+
+**Framework de decisão**:
+| Opção | Prós | Contras | Recomendação |
+|-------|------|---------|--------------|
+| Opção A | Rápida, simples | Menos escalável | Boa para MVP |
+| Opção B | Escalável, robusta | Mais complexa | Boa para produção |
+| Opção C | Mais flexível | Maior complexidade | Exagero para necessidades atuais |
+
+### Passo 4: Implementação
+
+**Objetivo**: Construir a feature com assistência de IA.
+
+Melhores práticas:
+- Forneça contexto rico (CLAUDE.md, arquivos relevantes)
+- Use refinamento iterativo (padrão Auto-Refinamento)
+- Valide com testes enquanto constrói
+- Mantenha commits atômicos e bem documentados
+
+**Ciclo de implementação**:
+
+```mermaid
+flowchart LR
+    G[Gerar<br>Código] --> R[Revisar<br>Output] --> RF[Refinar<br>Se Necessário]
+    RF --> G
+
+    style G fill:#66bb6a,color:#fff
+    style R fill:#42a5f5,color:#fff
+    style RF fill:#ffca28,color:#000
+```
+
+### Passo 5: Revisão
+
+**Objetivo**: Garantir qualidade e documentação.
+
+Checklist de revisão:
+- [ ] Código segue convenções do projeto
+- [ ] Testes passam e cobertura é adequada
+- [ ] Documentação está atualizada
+- [ ] Nenhuma vulnerabilidade de segurança introduzida
+- [ ] Performance é aceitável
+- [ ] ADR criado para decisões significativas
+
+### Tabela de Decisão: Seleção de Padrão por Cenário
+
+| Cenário de Desenvolvimento | Padrão Principal | Técnicas de Suporte |
+|---------------------------|------------------|---------------------|
+| Nova feature do zero | Planejar-Executar | Chain of Thought, Decomposição |
+| Correção de bug | ReAct | Auto-Refinamento |
+| Refatoração | Auto-Refinamento | Tree of Thoughts |
+| Otimização de performance | Tree of Thoughts | Auto-Refinamento |
+| Integração de API | Planejar-Executar | Prompt Chaining |
+| Componente de UI | Auto-Refinamento | Multi-Agente (se complexo) |
+| Decisão de arquitetura | Tree of Thoughts | Chain of Thought |
+| Code review | Auto-Refinamento | Chain of Thought |
+
+### Aplicação Prática
+
+**Cenário**: Construindo uma feature de rate limiter
+
+1. **Entendimento**: "Preciso de um rate limiter para a API que limite requisições por usuário a 100/minuto"
+
+2. **Decomposição**:
+   - Projetar algoritmo de rate limiting (token bucket vs sliding window)
+   - Criar middleware
+   - Adicionar armazenamento Redis para tracking distribuído
+   - Implementar bypass para usuários admin
+   - Adicionar monitoramento/métricas
+   - Escrever testes
+
+3. **Exploração**: Comparar algoritmos token bucket vs sliding window, documentar escolha em ADR
+
+4. **Implementação**: Construir incrementalmente com testes, usando auto-refinamento para qualidade de código
+
+5. **Revisão**: Code review, atualizar docs da API, verificar performance sob carga
+
+---
+
+## 24. Glossário
 
 | Termo | Definição |
 |-------|-----------|
@@ -2092,10 +2371,13 @@ API_PORT=3000
 | **ADR** | Architecture Decision Record - Registro de decisão arquitetural |
 | **E2E** | End-to-End - Testes de ponta a ponta |
 | **Headless** | Execução sem interface gráfica |
+| **Loop Agêntico** | Ciclo contínuo de perceber-raciocinar-agir-observar para agentes autônomos |
+| **Auto-Refinamento** | Padrão onde a IA critica e melhora seu próprio output iterativamente |
+| **Planejar-Executar** | Padrão onde a IA cria um plano primeiro, depois executa os passos |
 
 ---
 
-## 23. Fontes Consultadas
+## 25. Fontes Consultadas
 
 ### Documentação Oficial
 

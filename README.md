@@ -1,4 +1,4 @@
-# AI for Developers Guide
+# Software Developement Guide with AI
 
 > Complete guide on Artificial Intelligence for Developers - from basics to autonomous agents
 
@@ -27,8 +27,10 @@
 19. [Complete Professional Workflow](#19-complete-professional-workflow)
 20. [Ideal Project Configuration](#20-ideal-project-configuration)
 21. [Marketplaces and Resources](#21-marketplaces-and-resources)
-22. [Glossary](#22-glossary)
-23. [References](#23-references)
+22. [Agentic Workflows and Loops](#22-agentic-workflows-and-loops)
+23. [Feature Development Framework](#23-feature-development-framework)
+24. [Glossary](#24-glossary)
+25. [References](#25-references)
 
 ---
 
@@ -2060,7 +2062,284 @@ API_PORT=3000
 
 ---
 
-## 22. Glossary
+## 22. Agentic Workflows and Loops
+
+This chapter covers the fundamental patterns for building AI agents that operate in continuous loops, making decisions and taking actions autonomously.
+
+### What Are Agentic Loops?
+
+Agentic loops are the core mechanism that enables AI agents to work autonomously. They follow a continuous cycle of perception, reasoning, action, and observation.
+
+```mermaid
+flowchart LR
+    subgraph "AGENTIC LOOP"
+        P[PERCEIVE<br>Input] --> R[REASON<br>Think]
+        R --> A[ACT<br>Output]
+        A --> O[OBSERVE<br>Feedback]
+        O --> P
+    end
+
+    style P fill:#e3f2fd
+    style R fill:#fff3e0
+    style A fill:#e8f5e9
+    style O fill:#fce4ec
+```
+
+> Loop continues until: goal reached OR max iterations
+
+### Agentic Workflow Patterns
+
+#### Pattern 1: ReAct Loop
+
+The ReAct (Reasoning + Acting) loop combines thinking, decision-making, and execution with continuous feedback.
+
+**Use cases**: Search + reasoning tasks, tool-using agents, interactive problem solving.
+
+#### Pattern 2: Plan-Execute Loop
+
+Creates an initial plan, executes steps sequentially, and replans when needed.
+
+**Use cases**: Multi-step tasks, project planning, complex workflows.
+
+#### Pattern 3: Self-Refine Loop
+
+Generates a response, critiques it, and improves iteratively until satisfactory.
+
+**Use cases**: Content generation, code review, quality-critical outputs.
+
+#### Pattern 4: Multi-Agent Orchestration
+
+Coordinates multiple specialized agents to work together on complex tasks.
+
+```mermaid
+flowchart TB
+    subgraph Orchestration["MULTI-AGENT ORCHESTRATION"]
+        O[ORCHESTRATOR<br>Coordinator]
+        O --> A1[Agent 1<br>Research]
+        O --> A2[Agent 2<br>Code]
+        O --> A3[Agent 3<br>Review]
+        A1 --> C[COMBINE<br>RESULTS]
+        A2 --> C
+        A3 --> C
+        C --> O
+    end
+
+    style O fill:#7e57c2,color:#fff
+    style A1 fill:#42a5f5,color:#fff
+    style A2 fill:#66bb6a,color:#fff
+    style A3 fill:#ffa726,color:#fff
+    style C fill:#78909c,color:#fff
+```
+
+**Use cases**: Large codebases, multi-domain problems, parallel processing.
+
+### Recommended Development Workflow
+
+```mermaid
+flowchart TB
+    subgraph Workflow["AI DEVELOPMENT WORKFLOW"]
+        D[1. DEFINITION<br>Define objective & success criteria]
+        DC[2. DECOMPOSITION<br>Break into sub-tasks]
+        PS[3. PATTERN SELECTION]
+        IM[4. IMPLEMENTATION]
+        VA[5. VALIDATION]
+
+        D --> DC --> PS --> IM --> VA
+    end
+
+    subgraph Patterns["Pattern Options"]
+        P1[Simple → ReAct]
+        P2[Complex → Plan-Execute]
+        P3[Quality → Self-Refine]
+        P4[Multi-domain → Multi-Agent]
+    end
+
+    PS --- Patterns
+
+    style D fill:#e3f2fd
+    style DC fill:#e8f5e9
+    style PS fill:#fff3e0
+    style IM fill:#f3e5f5
+    style VA fill:#fce4ec
+```
+
+### Decision Table: Which Pattern to Use?
+
+| Scenario | Recommended Pattern | Rationale |
+|----------|-------------------|-----------|
+| Search + Reasoning | ReAct Loop | Combines tool use with reasoning |
+| Multi-step tasks | Plan-Execute | Structured approach with replanning |
+| Content generation | Self-Refine | Iterative quality improvement |
+| Data pipeline | Prompt Chaining | Sequential processing |
+| Multiple perspectives | Multi-Agent | Specialized expertise per agent |
+| Complex decisions | Tree of Thoughts | Explores multiple solution paths |
+
+### Practical Tips for Agentic Loops
+
+1. **Always define `max_iterations`** - Avoids infinite loops and exploding costs
+2. **Logging is essential** - Record each iteration for debugging
+3. **Clear stopping criteria** - The agent needs to know when to finish
+4. **Fallbacks** - Have a plan B if the loop doesn't converge
+5. **Cost awareness** - Each iteration = more tokens = more cost
+
+---
+
+## 23. Feature Development Framework
+
+This chapter presents a systematic 5-step framework for AI-assisted feature development, ensuring quality and consistency in your development process.
+
+### Overview
+
+The Feature Development Framework provides a structured approach to building features with AI assistance. It combines multiple prompt engineering techniques with best practices for software development.
+
+```mermaid
+flowchart TB
+    FR[FEATURE REQUEST] --> U
+
+    subgraph Framework["FEATURE DEVELOPMENT FRAMEWORK"]
+        U["1. UNDERSTANDING<br>• What does the user want?<br>• What are the requirements?<br>• What are the constraints?"]
+        D["2. DECOMPOSITION<br>• Break into sub-tasks<br>• Identify dependencies<br>• Prioritize by value"]
+        E["3. EXPLORATION<br>• Consider alternatives<br>• Evaluate trade-offs<br>• Document decisions"]
+        I["4. IMPLEMENTATION<br>• Build with context<br>• Iterate with refinement<br>• Validate with tests"]
+        R["5. REVIEW<br>• Code review<br>• Update documentation<br>• Create ADR if needed"]
+
+        U --> D --> E --> I --> R
+    end
+
+    style FR fill:#ff7043,color:#fff
+    style U fill:#42a5f5,color:#fff
+    style D fill:#66bb6a,color:#fff
+    style E fill:#ffca28,color:#000
+    style I fill:#ab47bc,color:#fff
+    style R fill:#26a69a,color:#fff
+```
+
+### Step 1: Understanding
+
+**Objective**: Clarify requirements before any code is written.
+
+Use Chain of Thought reasoning to deeply understand:
+- What does the user actually want?
+- What are the explicit and implicit requirements?
+- What constraints exist (time, resources, technology)?
+- What are the success criteria?
+
+**Prompt approach**:
+```
+Before implementing this feature, let me think through the requirements step by step:
+1. What is the core functionality being requested?
+2. What are the edge cases?
+3. What are the acceptance criteria?
+```
+
+### Step 2: Decomposition
+
+**Objective**: Break the feature into manageable sub-tasks.
+
+Apply Least-to-Most decomposition:
+- Break large features into smaller tasks
+- Identify dependencies between tasks
+- Prioritize by business value and technical dependencies
+- Create a clear execution order
+
+**Example decomposition**:
+```
+Feature: User Authentication
+├── Sub-task 1: Create user model and database schema
+├── Sub-task 2: Implement registration endpoint
+├── Sub-task 3: Implement login endpoint
+├── Sub-task 4: Add JWT token generation
+├── Sub-task 5: Create authentication middleware
+└── Sub-task 6: Write tests for all endpoints
+```
+
+### Step 3: Exploration
+
+**Objective**: Consider alternatives and evaluate trade-offs.
+
+Use Tree of Thoughts approach:
+- Generate multiple solution approaches
+- Evaluate pros and cons of each
+- Consider scalability, maintainability, performance
+- Document decisions in ADRs when significant
+
+**Decision framework**:
+| Option | Pros | Cons | Recommendation |
+|--------|------|------|----------------|
+| Option A | Fast, simple | Less scalable | Good for MVP |
+| Option B | Scalable, robust | More complex | Good for production |
+| Option C | Most flexible | Highest complexity | Overkill for current needs |
+
+### Step 4: Implementation
+
+**Objective**: Build the feature with AI assistance.
+
+Best practices:
+- Provide rich context (CLAUDE.md, relevant files)
+- Use iterative refinement (Self-Refine pattern)
+- Validate with tests as you build
+- Keep commits atomic and well-documented
+
+**Implementation cycle**:
+
+```mermaid
+flowchart LR
+    G[Generate<br>Code] --> R[Review<br>Output] --> RF[Refine<br>If Needed]
+    RF --> G
+
+    style G fill:#66bb6a,color:#fff
+    style R fill:#42a5f5,color:#fff
+    style RF fill:#ffca28,color:#000
+```
+
+### Step 5: Review
+
+**Objective**: Ensure quality and documentation.
+
+Review checklist:
+- [ ] Code follows project conventions
+- [ ] Tests pass and coverage is adequate
+- [ ] Documentation is updated
+- [ ] No security vulnerabilities introduced
+- [ ] Performance is acceptable
+- [ ] ADR created for significant decisions
+
+### Decision Table: Pattern Selection by Scenario
+
+| Development Scenario | Primary Pattern | Supporting Techniques |
+|---------------------|-----------------|----------------------|
+| New feature from scratch | Plan-Execute | Chain of Thought, Decomposition |
+| Bug fix | ReAct | Self-Refine |
+| Refactoring | Self-Refine | Tree of Thoughts |
+| Performance optimization | Tree of Thoughts | Self-Refine |
+| API integration | Plan-Execute | Prompt Chaining |
+| UI component | Self-Refine | Multi-Agent (if complex) |
+| Architecture decision | Tree of Thoughts | Chain of Thought |
+| Code review | Self-Refine | Chain of Thought |
+
+### Practical Application
+
+**Scenario**: Building a rate limiter feature
+
+1. **Understanding**: "I need a rate limiter for the API that limits requests per user to 100/minute"
+
+2. **Decomposition**:
+   - Design rate limiting algorithm (token bucket vs sliding window)
+   - Create middleware
+   - Add Redis storage for distributed tracking
+   - Implement bypass for admin users
+   - Add monitoring/metrics
+   - Write tests
+
+3. **Exploration**: Compare token bucket vs sliding window algorithms, document choice in ADR
+
+4. **Implementation**: Build incrementally with tests, using self-refine for code quality
+
+5. **Review**: Code review, update API docs, verify performance under load
+
+---
+
+## 24. Glossary
 
 | Term | Definition |
 |------|------------|
@@ -2092,10 +2371,13 @@ API_PORT=3000
 | **ADR** | Architecture Decision Record |
 | **E2E** | End-to-End - End-to-end tests |
 | **Headless** | Execution without graphical interface |
+| **Agentic Loop** | Continuous cycle of perceive-reason-act-observe for autonomous agents |
+| **Self-Refine** | Pattern where AI critiques and improves its own output iteratively |
+| **Plan-Execute** | Pattern where AI creates a plan first, then executes steps |
 
 ---
 
-## 23. References
+## 25. References
 
 ### Official Documentation
 
